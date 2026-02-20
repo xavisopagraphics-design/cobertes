@@ -1,0 +1,367 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Fraunces:opsz,wght@9..144,600&display=swap");
+
+:root {
+  --bg-1: #f8f4ed;
+  --bg-2: #dbe6ea;
+  --ink: #1f1f2a;
+  --muted: #5f6270;
+  --panel: #fffdf9;
+  --line: #d4d6de;
+  --accent: #ff5833;
+  --accent-dark: #2a4a69;
+  --ok: #0a7a53;
+  --warn: #b83a2c;
+  --radius: 16px;
+  --shadow: 0 14px 34px rgba(31, 31, 42, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: "Space Grotesk", "Avenir Next", "Segoe UI", sans-serif;
+  color: var(--ink);
+}
+
+body {
+  background:
+    radial-gradient(circle at 10% 20%, rgba(255, 88, 51, 0.14), transparent 35%),
+    radial-gradient(circle at 90% 0%, rgba(42, 74, 105, 0.17), transparent 30%),
+    linear-gradient(160deg, var(--bg-1), var(--bg-2));
+  padding: 28px;
+}
+
+.app-shell {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 24px;
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.74);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow);
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--accent-dark);
+  margin: 0 0 8px;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: clamp(2rem, 3vw, 2.7rem);
+}
+
+.subtitle {
+  margin: 8px 0 0;
+  color: var(--muted);
+  max-width: 680px;
+}
+
+.header-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.app-main {
+  margin-top: 24px;
+}
+
+.view-head {
+  margin-bottom: 14px;
+}
+
+.view-head p {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  padding: 16px;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgba(20, 20, 28, 0.1);
+  border-color: #b6bed4;
+}
+
+.card h3 {
+  font-size: 1.25rem;
+}
+
+.card p {
+  margin: 8px 0;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.card-meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 4px 10px;
+  border: 1px solid #c8ccd9;
+  font-size: 0.78rem;
+  background: #fff;
+}
+
+.editor-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 320px) minmax(360px, 1fr) minmax(260px, 320px);
+  gap: 16px;
+}
+
+.controls-panel,
+.preview-panel,
+.criteria-panel {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  padding: 16px;
+}
+
+.controls-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.control {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.control label {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.control input,
+.control textarea,
+.control select {
+  border: 1px solid #c6cad7;
+  border-radius: 10px;
+  padding: 9px 10px;
+  font: inherit;
+  color: var(--ink);
+  background: #ffffff;
+}
+
+.control input[type="range"] {
+  padding: 0;
+}
+
+.control .hint {
+  font-size: 0.76rem;
+  color: var(--muted);
+}
+
+.preview-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.format-badge {
+  margin: 0;
+  font-weight: 700;
+}
+
+.output-info {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+}
+
+.preview-stage {
+  border-radius: 14px;
+  border: 1px dashed #b4bbcf;
+  min-height: 520px;
+  display: grid;
+  place-items: center;
+  background:
+    linear-gradient(45deg, #f4f6fa 25%, transparent 25%),
+    linear-gradient(-45deg, #f4f6fa 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #f4f6fa 75%),
+    linear-gradient(-45deg, transparent 75%, #f4f6fa 75%);
+  background-size: 24px 24px;
+  background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+}
+
+#previewCanvas {
+  max-height: 500px;
+  width: auto;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(15, 15, 22, 0.24);
+}
+
+.criteria-subtitle {
+  margin: 8px 0 12px;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.criteria-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.criteria-item {
+  border: 1px solid;
+  border-radius: 10px;
+  padding: 9px 10px;
+  font-size: 0.88rem;
+  line-height: 1.3;
+}
+
+.criteria-item.ok {
+  border-color: color-mix(in srgb, var(--ok) 30%, white);
+  background: color-mix(in srgb, var(--ok) 10%, white);
+}
+
+.criteria-item.fail {
+  border-color: color-mix(in srgb, var(--warn) 34%, white);
+  background: color-mix(in srgb, var(--warn) 10%, white);
+}
+
+.criteria-item .label {
+  font-weight: 700;
+  display: block;
+}
+
+.criteria-item .detail {
+  color: var(--muted);
+  font-size: 0.8rem;
+}
+
+.btn {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 10px 14px;
+  font: inherit;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.15s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: white;
+}
+
+.btn-secondary {
+  background: var(--accent-dark);
+  color: white;
+}
+
+.btn-ghost {
+  background: transparent;
+  border-color: #bdc2d2;
+}
+
+.export-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.app-footer {
+  margin-top: 16px;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.hidden-canvas {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+}
+
+@media (max-width: 1160px) {
+  .editor-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .preview-stage {
+    min-height: 420px;
+  }
+
+  #previewCanvas {
+    max-width: 100%;
+    max-height: 420px;
+  }
+}
+
+@media (max-width: 720px) {
+  body {
+    padding: 12px;
+  }
+
+  .app-shell {
+    padding: 16px;
+  }
+
+  .app-header {
+    flex-direction: column;
+  }
+
+  .app-footer {
+    flex-direction: column;
+  }
+}

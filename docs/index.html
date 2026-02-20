@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cobertes Studio</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Cover generator</p>
+        <h1>Cobertes Studio</h1>
+        <p class="subtitle">Index de formats, plantilles i criteris per generar portades consistents.</p>
+      </div>
+      <nav class="header-actions">
+        <button id="backBtn" class="btn btn-ghost" hidden>Tornar</button>
+        <button id="resetBtn" class="btn btn-ghost" hidden>Reset plantilla</button>
+      </nav>
+    </header>
+
+    <main class="app-main">
+      <section id="formatView" class="view">
+        <div class="view-head">
+          <h2>1. Selecciona format</h2>
+          <p>Escull el tipus de portada i la sortida preparada per al canal final.</p>
+        </div>
+        <div id="formatGrid" class="card-grid"></div>
+      </section>
+
+      <section id="templateView" class="view" hidden>
+        <div class="view-head">
+          <h2>2. Selecciona plantilla</h2>
+          <p>Plantilles compatibles amb el format escollit.</p>
+        </div>
+        <div id="templateGrid" class="card-grid"></div>
+      </section>
+
+      <section id="editorView" class="view editor-layout" hidden>
+        <aside class="controls-panel">
+          <h2>3. Configura</h2>
+          <form id="controlsForm" class="controls-form"></form>
+        </aside>
+
+        <section class="preview-panel">
+          <div class="preview-toolbar">
+            <div>
+              <p id="formatBadge" class="format-badge"></p>
+              <p id="outputInfo" class="output-info"></p>
+            </div>
+            <div class="export-actions">
+              <button id="exportPngBtn" class="btn btn-primary">Exportar PNG</button>
+              <button id="exportJpgBtn" class="btn btn-secondary">Exportar JPG</button>
+            </div>
+          </div>
+
+          <div class="preview-stage">
+            <canvas id="previewCanvas" aria-label="Previsualitzacio de la portada"></canvas>
+          </div>
+        </section>
+
+        <aside class="criteria-panel">
+          <h3>Criteris</h3>
+          <p class="criteria-subtitle">Validacio automatica abans d'exportar.</p>
+          <ul id="criteriaList" class="criteria-list"></ul>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>v0.1.0</span>
+      <span>Static web preparada per GitHub Pages</span>
+    </footer>
+  </div>
+
+  <canvas id="exportCanvas" class="hidden-canvas"></canvas>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
