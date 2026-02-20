@@ -22,7 +22,6 @@ El projecte esta preparat per publicar-se a GitHub Pages amb deploy automatic.
 - `docs/js/templates/`: plantilles visuals
 - `docs/js/core/criteria.js`: validacio de criteris
 - `docs/js/core/exporter.js`: exportacio PNG/JPG
-- `.github/workflows/deploy-pages.yml`: pipeline de Pages
 
 ## Desenvolupament local
 
@@ -36,8 +35,9 @@ Obre: `http://localhost:8080`
 ## Publicacio a GitHub Pages
 
 1. Fer push a `main`.
-2. A GitHub, activar Pages (Build and deployment: GitHub Actions).
-3. El workflow `Deploy Pages` publicara automticament el contingut de `docs/`.
+2. A GitHub, activar Pages.
+3. A `Build and deployment`, seleccionar `Deploy from a branch`.
+4. Seleccionar branca `main` i carpeta `/docs`.
 
 ## Properes millores recomanades
 
